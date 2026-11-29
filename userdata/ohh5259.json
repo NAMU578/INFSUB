@@ -1,7 +1,7 @@
 {
  "version": 1,
  "user": "ohh5259",
- "updatedAt": "2026-11-29T13:25:57.164Z",
+ "updatedAt": "2026-11-29T13:26:34.471Z",
  "edits": {
   "midterm/notebooks/1_넘파이_기초(개념).ipynb": {
    "8": "# 차이점이 뭘까?\nprint(data)\nprint(array)\nprint(array.dtype) # 넘파이 배열의 데이터 타입 확인",
@@ -12,6 +12,9 @@
   },
   "final/notebooks/기말.1.K-최근접 이웃 알고리즘.ipynb": {
    "16": "# 기계학습 객체 생성\nkn = KNeighborsClassifier() #기본값은 이웃 5개"
+  },
+  "final/notebooks/기말.2.훈련세트와 테스트세트.ipynb": {
+   "23": "# 랜덤한 인덱스 만들기\n# 1) 0~48까지 값을 생성해서 index 배열에 넣자\n# 2) 랜덤하게 섞기\nnp.random.seed(42)\nindex = np.arange(49)\nnp.random.shuffle(index) # shuffle한 결과과 index 배열에 바로 적용됨. 바로 배열을 넣으면 안됌.\n"
   }
  },
  "quiz": {
