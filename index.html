@@ -493,8 +493,25 @@ function renderMd(src){
   });
   let html = DOMPurify.sanitize(marked.parse(out));
   html = html.replace(/\uE000(\d+)\uE000/g, (_,i)=>esc(store[+i]));
-  return html;
+  return fixDriveImgs(html);
 }
+/* \uAD6C\uAE00 \uB4DC\uB77C\uC774\uBE0C \uC774\uBBF8\uC9C0: drive.google.com/uc?id=\u2026 \uB294 \uC678\uBD80 \uC0AC\uC774\uD2B8\uC5D0\uC11C \uB9C9\uD788\uBBC0\uB85C
+   \uC9C1\uC811 \uC5F4\uB78C \uC8FC\uC18C(lh3)\uB85C \uBC14\uAFB8\uACE0, \uC2E4\uD328\uD558\uBA74 \uC378\uB124\uC77C \uC8FC\uC18C\uB85C \uD55C \uBC88 \uB354 \uC2DC\uB3C4\uD55C\uB2E4. */
+const DRIVE_ID_RE = /https?:\/\/drive\.google\.com\/(?:uc\?(?:[^"'\s]*?&(?:amp;)?)?id=|open\?id=|file\/d\/)([\w-]{10,})[^"'\s]*/;
+function fixDriveImgs(html){
+  return html.replace(/<img\b[^>]*>/g, tag=>{
+    const m = tag.match(DRIVE_ID_RE);
+    if(!m) return tag;
+    const id = m[1];
+    return tag.replace(/\ssrc=(["'])[^"']*\1/, ` src="https://lh3.googleusercontent.com/d/${id}" data-drive-id="${id}" referrerpolicy="no-referrer" loading="lazy"`);
+  });
+}
+document.addEventListener('error', e=>{
+  const img = e.target;
+  if(!(img instanceof HTMLImageElement) || !img.dataset.driveId || img.dataset.driveTried) return;
+  img.dataset.driveTried = '1';
+  img.src = `https://drive.google.com/thumbnail?id=${img.dataset.driveId}&sz=w1600`;
+}, true);
 function typesetMath(el){
   if(window.MathJax?.typesetPromise) MathJax.typesetPromise([el]).catch(()=>{});
 }
