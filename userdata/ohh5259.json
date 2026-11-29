@@ -1,7 +1,7 @@
 {
  "version": 1,
  "user": "ohh5259",
- "updatedAt": "2026-11-29T16:35:35.583Z",
+ "updatedAt": "2026-11-29T16:37:25.458Z",
  "edits": {
   "midterm/notebooks/1_넘파이_기초(개념).ipynb": {
    "8": "# 차이점이 뭘까?\nprint(data)\nprint(array)\nprint(array.dtype) # 넘파이 배열의 데이터 타입 확인",
@@ -515,6 +515,14 @@
     {
      "role": "assistant",
      "content": "## 불리언 인덱싱(Boolean Indexing)\n\n선택한 코드는 넘파이 배열에서 **True/False 값으로 이루어진 리스트**를 인덱스처럼 사용해서 원하는 위치의 데이터만 골라내는 방법이에요. `char_arr[[True, False, True, False, False]]`는 배열의 각 자리에 대응하는 True/False를 보고, **True인 자리의 값만 추출**합니다. 즉 0번(`'A'`)과 2번(`'C'`) 위치가 True이므로 결과는 `['A', 'C']`가 나옵니다.\n\n이 방식이 유용한 이유는 조건식을 쓰면 자동으로 True/False 배열이 만들어지기 때문이에요. 예를 들어 `char_arr == 'A'`를 실행하면 `[True, False, False, False, False]`가 나오고, 이를 그대로 인덱스로 넣으면 조건에 맞는 값만 뽑아낼 수 있습니다. 직접 `char_arr[char_arr == 'A']` 같은 코드를 만들어서 결과를 확인해 보세요."
+    },
+    {
+     "role": "user",
+     "content": "너가 준 예시코드 결과는 뭔데? 그리고 왜 괄호가 두개야"
+    },
+    {
+     "role": "assistant",
+     "content": "## 결과값\n\n`char_arr[[True, False, True, False, False]]`를 실행하면 결과는 `['A' 'C']`입니다. 리스트에서 True가 있는 자리(0번째 `'A'`, 2번째 `'C'`)만 골라서 새로운 배열로 반환하기 때문이에요.\n\n## 괄호가 두 개인 이유\n\n바깥쪽 대괄호 `char_arr[...]`는 **배열 인덱싱 문법**이고, 안쪽 대괄호 `[True, False, True, False, False]`는 그 안에 들어가는 **하나의 리스트(인덱스 역할을 하는 값)**예요. 즉 \"배열 이름 뒤에 대괄호를 써서 안에 무언가를 넣는다\"는 규칙은 똑같은데, 이번엔 그 안에 숫자 하나 대신 **리스트 전체**를 넣은 것뿐입니다.\n\n비교해보면 이해가 쉬워요:\n- `char_arr[0]` → 괄호 안에 숫자 하나 → 값 하나(`'A'`) 반환\n- `char_arr[[True, False, True, False, False]]` → 괄호 안에 리스트 → 여러 값 반환\n\n헷갈리면 안쪽 리스트를 변수에 먼저 저장해서 `mask = [True, False, True, False, False]` 다음 `char_arr[mask]`로 써보면 괄호 두 개가 왜 필요한지 더 명확히 보일 거예요."
     }
    ]
   }
