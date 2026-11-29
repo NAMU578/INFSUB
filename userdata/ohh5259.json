@@ -1,183 +1,186 @@
 {
  "version": 1,
  "user": "ohh5259",
- "updatedAt": "2026-11-10T01:00:31.472Z",
+ "updatedAt": "2026-11-29T13:12:47.450Z",
  "edits": {
-  "notebooks/1_넘파이_기초(개념).ipynb": {
+  "midterm/notebooks/1_넘파이_기초(개념).ipynb": {
    "8": "# 차이점이 뭘까?\nprint(data)\nprint(array)\nprint(array.dtype) # 넘파이 배열의 데이터 타입 확인",
    "45": "a_2d[0,2]\n# a_2d[0][2] # 넘파이에서는 같은 표현"
   },
-  "notebooks/4_판다스모듈.ipynb": {
+  "midterm/notebooks/4_판다스모듈.ipynb": {
    "37": "# 그룹의 평균으로 채우기\n# 예제)남녀 그룹별 평균으로 채우기\ndf2 = df.copy()\nprint(df2[df2['age'].isnull()].head())\n\n# 근거 확인: 그룹마다 평균 나이가 정말 다른가?\nprint()\nprint(df2.groupby(['pclass', 'sex'])['age'].mean().round(1)) #클래스,성별로 묶인 그룹중에서 나이만 선별하여 평균. 소수점 1자리까지만 표시\n\n# '같은 등급, 같은 성별' 그룹의 평균으로 채우기\ndf2['age'] = df2.groupby(['pclass', 'sex'])['age'].transform(lambda x: x.fillna(x.mean()))\n\nprint()\nprint(\"처리 후 결측:\", df2['age'].isnull().sum())\n\n# 나이 결측치가 있었던 5번 자료에 대해 처리 결과를 확인해 보자\nprint()\n# print(df2.iloc[5])\ndisplay(df2.iloc[[5]])"
+  },
+  "final/notebooks/기말.1.K-최근접 이웃 알고리즘.ipynb": {
+   "16": "# 기계학습 객체 생성\nkn = KNeighborsClassifier() #기본값은 이웃 5개"
   }
  },
  "quiz": {
   "attempts": [
    {
     "t": 1786873983046,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "blank",
     "ok": false
    },
    {
     "t": 1786877155940,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "essay",
     "ok": false
    },
    {
     "t": 1786897666794,
-    "path": "notebooks/2_넘파이_심화.ipynb",
+    "path": "midterm/notebooks/2_넘파이_심화.ipynb",
     "type": "concept",
     "ok": true
    },
    {
     "t": 1786898286852,
-    "path": "notebooks/2_넘파이_심화.ipynb",
+    "path": "midterm/notebooks/2_넘파이_심화.ipynb",
     "type": "blank",
     "ok": false
    },
    {
     "t": 1786898291755,
-    "path": "notebooks/2_넘파이_심화.ipynb",
+    "path": "midterm/notebooks/2_넘파이_심화.ipynb",
     "type": "blank",
     "ok": true
    },
    {
     "t": 1786898306582,
-    "path": "notebooks/2_넘파이_심화.ipynb",
+    "path": "midterm/notebooks/2_넘파이_심화.ipynb",
     "type": "concept",
     "ok": true
    },
    {
     "t": 1787029322558,
-    "path": "notebooks/2_넘파이_심화.ipynb",
+    "path": "midterm/notebooks/2_넘파이_심화.ipynb",
     "type": "spec",
     "ok": true
    },
    {
     "t": 1789470247203,
-    "path": "pdfs/06.인공지능의 역사.pdf",
+    "path": "midterm/pdfs/06.인공지능의 역사.pdf",
     "type": "pcase",
     "ok": true
    },
    {
     "t": 1789470255167,
-    "path": "pdfs/06.인공지능의 역사.pdf",
+    "path": "midterm/pdfs/06.인공지능의 역사.pdf",
     "type": "pmatch",
     "ok": false
    },
    {
     "t": 1790440518122,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "blank2",
     "ok": true
    },
    {
     "t": 1790440561969,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "short",
     "ok": false
    },
    {
     "t": 1790440703824,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "blank2",
     "ok": true
    },
    {
     "t": 1790440834997,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "contrast",
     "ok": false
    },
    {
     "t": 1790735547713,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "trace",
     "ok": true
    },
    {
     "t": 1790735575809,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "boundary",
     "ok": false
    },
    {
     "t": 1790735657499,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "contrast",
     "ok": true
    },
    {
     "t": 1790735696431,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "spec",
     "ok": false
    },
    {
     "t": 1790735791224,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "classify",
     "ok": true
    },
    {
     "t": 1790735832412,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "essay",
     "ok": false
    },
    {
     "t": 1790735863887,
-    "path": "notebooks/1_넘파이_기초(개념).ipynb",
+    "path": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
     "type": "contrast",
     "ok": true
    },
    {
     "t": 1791847134945,
-    "path": "notebooks/4_판다스모듈.ipynb",
+    "path": "midterm/notebooks/4_판다스모듈.ipynb",
     "type": "contrast",
     "ok": true
    },
    {
     "t": 1791847220942,
-    "path": "notebooks/4_판다스모듈.ipynb",
+    "path": "midterm/notebooks/4_판다스모듈.ipynb",
     "type": "essay",
     "ok": false
    },
    {
     "t": 1791847316520,
-    "path": "notebooks/4_판다스모듈.ipynb",
+    "path": "midterm/notebooks/4_판다스모듈.ipynb",
     "type": "blank2",
     "ok": true
    },
    {
     "t": 1791847443475,
-    "path": "notebooks/4_판다스모듈.ipynb",
+    "path": "midterm/notebooks/4_판다스모듈.ipynb",
     "type": "blank2",
     "ok": true
    },
    {
     "t": 1791847817190,
-    "path": "notebooks/4_판다스모듈.ipynb",
+    "path": "midterm/notebooks/4_판다스모듈.ipynb",
     "type": "trace",
     "ok": false
    }
   ],
   "stats": {
-   "notebooks/1_넘파이_기초(개념).ipynb": {
+   "midterm/notebooks/1_넘파이_기초(개념).ipynb": {
     "asked": 13,
     "correct": 6
    },
-   "notebooks/2_넘파이_심화.ipynb": {
+   "midterm/notebooks/2_넘파이_심화.ipynb": {
     "asked": 5,
     "correct": 4
    },
-   "pdfs/06.인공지능의 역사.pdf": {
+   "midterm/pdfs/06.인공지능의 역사.pdf": {
     "asked": 2,
     "correct": 1
    },
-   "notebooks/4_판다스모듈.ipynb": {
+   "midterm/notebooks/4_판다스모듈.ipynb": {
     "asked": 5,
     "correct": 3
    }
@@ -267,7 +270,7 @@
   {
    "id": "msy8y6vy",
    "at": "2026-08-18T05:53:17.662Z",
-   "nb": "notebooks/1_넘파이_기초(개념).ipynb",
+   "nb": "midterm/notebooks/1_넘파이_기초(개념).ipynb",
    "label": "선택한 부분",
    "context": "a_1d[[7, 9]]",
    "msgs": [
@@ -284,7 +287,7 @@
   {
    "id": "mszfb5k2",
    "at": "2026-08-19T01:39:06.338Z",
-   "nb": "notebooks/2_넘파이_심화.ipynb",
+   "nb": "midterm/notebooks/2_넘파이_심화.ipynb",
    "label": "셀 155",
    "context": "t1 = np.arange(3*4*2).reshape(3,4,2)\nprint(t1.shape)\nprint(t1)",
    "msgs": [
@@ -301,7 +304,7 @@
   {
    "id": "mu2ed7d5",
    "at": "2026-09-15T08:15:43.241Z",
-   "nb": "notebooks/2_넘파이_심화.ipynb",
+   "nb": "midterm/notebooks/2_넘파이_심화.ipynb",
    "label": "선택한 부분",
    "context": "4 = t1.transpose(",
    "msgs": [
@@ -318,7 +321,7 @@
   {
    "id": "mv5vmpkg",
    "at": "2026-10-12T23:22:01.072Z",
-   "nb": "notebooks/4_판다스모듈.ipynb",
+   "nb": "midterm/notebooks/4_판다스모듈.ipynb",
    "label": "선택한 부분",
    "context": "np.nan",
    "msgs": [
@@ -335,7 +338,7 @@
   {
    "id": "mv6jprs3",
    "at": "2026-10-13T10:36:14.691Z",
-   "nb": "notebooks/5_맷플롯립모듈.ipynb",
+   "nb": "midterm/notebooks/5_맷플롯립모듈.ipynb",
    "label": "선택한 부분",
    "context": "plt.plot(x, x**1.5, 'o-',  color='tab:blue',   label='train')   # ② 데이터와 스",
    "msgs": [
@@ -352,7 +355,7 @@
   {
    "id": "mv6m7ofr",
    "at": "2026-10-13T11:46:09.399Z",
-   "nb": "notebooks/5_맷플롯립모듈.ipynb",
+   "nb": "midterm/notebooks/5_맷플롯립모듈.ipynb",
    "label": "선택한 부분",
    "context": "plt.bar(surv.index.astype(str), surv.values,",
    "msgs": [
@@ -369,7 +372,7 @@
   {
    "id": "mv6msi7p",
    "at": "2026-10-13T12:02:21.109Z",
-   "nb": "notebooks/5_맷플롯립모듈.ipynb",
+   "nb": "midterm/notebooks/5_맷플롯립모듈.ipynb",
    "label": "셀 27",
    "context": "# 3.데이터이해(예제).ipynb 파일에 있는 히트맵과 비슷\n\nplt.figure(figsize=(5, 4))\n# sns.heatmap(iris.drop(columns='species').corr(), annot=True, cmap='Blues', fmt='.2f')\nsns.heatmap(iris.drop(columns='species').corr(), annot=True, fmt='.2f', cmap='coolwarm')\n# sns.heatmap(iris.drop(columns='species').corr(), annot=True, fmt='.2f', cmap='coolwarm', vmin=-1, vmax=1, center=0)\nplt.title('Feature correlation'); plt.show()",
    "msgs": [
