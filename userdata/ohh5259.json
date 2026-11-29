@@ -1,7 +1,7 @@
 {
  "version": 1,
  "user": "ohh5259",
- "updatedAt": "2026-11-29T13:31:25.964Z",
+ "updatedAt": "2026-11-29T13:32:06.012Z",
  "edits": {
   "midterm/notebooks/1_넘파이_기초(개념).ipynb": {
    "8": "# 차이점이 뭘까?\nprint(data)\nprint(array)\nprint(array.dtype) # 넘파이 배열의 데이터 타입 확인",
@@ -471,6 +471,14 @@
     {
      "role": "assistant",
      "content": "## 축 범위는 왜 저렇게 나올까?\n\n선택한 코드를 보면 `plt.xlim()`이나 `plt.ylim()`으로 축 범위를 직접 지정하는 부분이 없어. 이런 경우 matplotlib은 `plt.scatter()`로 그린 데이터(`train_input`, `test_input`)의 최솟값과 최댓값을 보고 **자동으로** 축 범위를 정해줘. 즉 train과 test 데이터를 합쳤을 때의 x값, y값 분포에 따라 범위가 결정되는 거야.\n\n만약 train과 test의 데이터 스케일 차이가 크거나, 특정 데이터셋만 유난히 값이 크거나 작다면 산점도 상에서 한쪽이 치우쳐 보이거나 범위가 이상하다고 느껴질 수 있어. 이럴 때는 `train_input[:, 0]`과 `train_input[:, 1]`의 최소/최대값을 직접 `print`해서 확인해보는 게 원인 파악에 도움이 돼.\n\n범위를 네가 원하는 대로 고정하고 싶다면 `plt.xlim(최소값, 최대값)`, `plt.ylim(최소값, 최대값)`을 추가해서 비교해보는 것도 좋은 방법이야. 한번 데이터 값을 직접 출력해서 왜 그 범위가 나왔는지 확인해볼래?"
+    },
+    {
+     "role": "user",
+     "content": "train_input[:, 0]과 train_input[:, 1] 이 뭘 의미하는거야"
+    },
+    {
+     "role": "assistant",
+     "content": "## 인덱싱 `[:, 0]`과 `[:, 1]`의 의미\n\n`train_input`은 2차원 배열(보통 numpy array)이라고 가정할 수 있어. 여러 개의 샘플(물고기 데이터라면 각 행이 물고기 한 마리)이 있고, 각 행마다 여러 개의 특성(길이, 무게 등)이 열로 저장되어 있는 구조야.\n\n`train_input[:, 0]`에서 쉼표 앞의 `:`는 \"모든 행\"을 의미하고, 쉼표 뒤의 `0`은 \"0번째 열\"을 의미해. 즉 **모든 샘플의 첫 번째 특성 값들**만 뽑아오는 거야. 마찬가지로 `train_input[:, 1]`은 **모든 샘플의 두 번째 특성 값들**을 뽑아오는 거고.\n\n코드에서 `plt.xlabel('length')`, `plt.ylabel('weight')`를 쓴 걸 보면, 0번째 열은 길이(length), 1번째 열은 무게(weight) 데이터라고 추측할 수 있어. 직접 `print(train_input[:5])`로 앞부분 몇 개를 출력해서 각 열이 어떤 값인지 확인해보면 이해가 더 쉬울 거야."
     }
    ]
   }
